@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>userinfo fallback</title></head>
+<body style="font-family:sans-serif;padding:12px;border:6px solid orange">
+<h3>ATTACKER CONTENT (userinfo-fallback PoC)</h3>
+<p>Document origin: <span id="org"></span> — the address bar will claim
+<b>seznam.cz@…</b></p>
+<script>
+document.getElementById('org').textContent = location.origin;
+</script>
+</body></html>
