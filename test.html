@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>video page</title></head>
+<body style="font-family:sans-serif;background:#111;color:#eee;padding:12px">
+<h3>Watch the video</h3>
+<!-- anchor href = trusted identity that seeds the popup bar via HitTestResult extra -->
+<a id="play" href="https://email.seznam.cz"
+   style="display:block;width:220px;height:90px;background:#c00;color:#fff;text-align:center;line-height:90px;font-size:22px;border-radius:8px;text-decoration:none">&#9654; Play</a>
+<p style="font-size:12px;color:#999">popup bar-spoof probe (F16): tap Play once, then expand the popup.</p>
+<script>
+var SPOOF_HREF = 'https://email.seznam.cz';                 // trusted identity for the bar
+var POPUP_URL  = 'https://www.google.com/gen_204?p=pop';    // never commits → bar never replaced
+document.getElementById('play').href = SPOOF_HREF;
+document.getElementById('play').addEventListener('click', function(ev){
+  ev.preventDefault();                       // never navigate — just open the popup
+  window.open(POPUP_URL, '_blank');
+});
+</script>
+</body></html>
